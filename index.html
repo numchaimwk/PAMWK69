@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f3d5e">
+  <title>ระบบบริหารจัดการและประเมินผลการพัฒนางานตามข้อตกลง (PA) | โรงเรียนแม่จันวิทยาคม</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #16324f; --muted: #62758a; --navy: #0f3d5e; --blue: #0d7ea4;
+      --sky: #e9f7fb; --gold: #f4b740; --gold-dark: #d99514; --green: #16876b;
+      --red: #d94b57; --line: #dbe5ec; --paper: #ffffff; --canvas: #f4f8fa;
+      --shadow: 0 18px 48px rgba(19, 57, 82, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); font-family: "Sarabun", sans-serif; font-size: 16px; line-height: 1.55; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    .hidden { display: none !important; }
+    
+    .landing { min-height: 100vh; overflow: hidden; position: relative; }
+    .landing:before, .landing:after { content: ""; position: absolute; border-radius: 50%; filter: blur(1px); pointer-events: none; z-index: -1; }
+    .landing:before { width: 520px; height: 520px; background: rgba(85, 195, 222, .18); top: 80px; right: -180px; }
+    .landing:after { width: 460px; height: 460px; background: rgba(244, 183, 64, .16); left: -170px; top: 510px; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    
+    .public-nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-logo { height: 44px; object-fit: contain; }
+    .brand-copy strong { display: block; line-height: 1.15; font-size: 17px; }
+    .brand-copy span { display: block; color: var(--muted); font-size: 13px; }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+    
+    .btn { border: 1px solid transparent; border-radius: 12px; min-height: 44px; padding: 0 18px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; text-decoration: none; transition: .18s ease; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { color: #fff; background: var(--navy); box-shadow: 0 10px 18px rgba(15, 61, 94, .2); }
+    .btn-primary:hover { background: #0a2d47; }
+    .btn-gold { color: #573900; background: var(--gold); box-shadow: 0 10px 20px rgba(244, 183, 64, .25); }
+    .btn-gold:hover { background: #ffc94d; }
+    .btn-soft { color: var(--navy); background: #fff; border-color: var(--line); }
+    .btn-ghost { color: var(--navy); background: transparent; }
+    .btn-danger { color: #fff; background: var(--red); }
+    .btn-small { min-height: 36px; padding: 0 13px; border-radius: 10px; font-size: 14px; }
+    .btn-blue { color: #fff; background: var(--blue); }
+    .btn-blue:hover { background: #0b6989; }
+    
+    .hero { padding: 70px 0 54px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
+    .minimal-hero { min-height: calc(100vh - 104px); padding: 44px 0 62px; }
+    .minimal-hero h1 { max-width: 620px; margin: 18px 0 20px; font-size: clamp(32px, 4vw, 48px); line-height: 1.2; }
+    .minimal-hero h1 span { color: var(--gold-dark); display: block; font-size: clamp(24px, 3vw, 36px); margin-top: 8px; }
+    .minimal-school { margin: 0; color: var(--muted); font: 500 20px "Kanit", sans-serif; }
+    .minimal-actions { max-width: 530px; margin-top: 38px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .minimal-actions .btn { min-height: 52px; }
+    .hero-visual { position: relative; min-height: 480px; overflow: hidden; border-radius: 30px; background: #173a55; box-shadow: 0 24px 55px rgba(15, 61, 94, .22); }
+    .hero-visual:after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(9,46,69,.08), rgba(12,51,80,.3)); pointer-events: none; }
+    .hero-visual img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+    
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 7px 12px; color: #0e5b71; background: #dff4f8; font-size: 14px; font-weight: 700; }
+    .eyebrow i { width: 8px; height: 8px; border-radius: 100%; background: #19a77b; display: inline-block; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1, h2, h3, h4 { font-family: "Kanit", sans-serif; }
+    
+    /* App Shell */
+    .app-shell { min-height: 100vh; }
+    .app-header { height: 68px; color: #fff; background: #123a5d; position: sticky; top: 0; z-index: 20; box-shadow: 0 4px 16px rgba(15, 61, 94, .16); }
+    .app-header > .container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .app-header .brand-logo { height: 36px; background: #fff; border-radius: 8px; padding: 4px; }
+    .app-header .brand-copy strong { color: #fff; font-size: 15px; }
+    .app-header .brand-copy span { color: rgba(255,255,255,.72); font-size: 12px; }
+    .user-menu { display: flex; align-items: center; gap: 10px; }
+    .user-badge { border-radius: 999px; background: rgba(255,255,255,.12); padding: 7px 12px; font-size: 14px; white-space: nowrap; }
+    .app-header .btn-ghost { color: #fff; }
+    .app-main { padding: 34px 0 64px; }
+    .app-view { display: none; }
+    .app-view.active { display: block; animation: fade .22s ease both; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    
+    /* Elements */
+    .page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 24px; }
+    .page-header h2 { font-size: 30px; letter-spacing: -.02em; line-height: 1.25; margin: 0 0 4px; }
+    .page-header p { color: var(--muted); margin: 0; }
+    .surface { border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 5px 20px rgba(19,57,82,.05); }
+    .summary-strip { padding: 20px; display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; margin-bottom: 20px; background: linear-gradient(110deg, #e7f7fa, #fff8e5); border-color: #d3e8e9; }
+    .summary-strip strong { font-size: 19px; display: block; }
+    .summary-strip p { color: var(--muted); margin: 2px 0 0; }
+    .notice { padding: 14px 16px; color: #79520a; background: #fff7df; border: 1px solid #f4df9c; border-radius: 13px; font-size: 14px; }
+    .notice.blue { color: #145b75; background: #ebf8fc; border-color: #cbe9f2; }
+    .notice strong { font-weight: 700; }
+    
+    /* Profile & Form */
+    .profile-card { display: flex; align-items: center; gap: 18px; padding: 20px; margin-bottom: 20px; }
+    .profile-pic-wrap { position: relative; width: 72px; height: 72px; border-radius: 16px; background: #e1f5fa; display: grid; place-items: center; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(13,105,136,.15); overflow: hidden; flex-shrink: 0; }
+    .profile-pic-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-pic-wrap span { font-family: 'Kanit'; font-weight: 700; font-size: 24px; color: #0d6988; }
+    .upload-btn { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(13,126,164,.85); color: #fff; border: 0; font-size: 12px; padding: 4px 0; cursor: pointer; text-align: center; backdrop-filter: blur(2px); transition: .2s; }
+    .upload-btn:hover { background: var(--navy); }
+    .profile-info h3 { font-size: 20px; margin: 0 0 4px; }
+    .profile-info p { margin: 0; color: var(--muted); font-size: 15px; }
+    
+    /* Criteria & Forms */
+    .form-card { padding: 24px; }
+    .criteria-group { padding: 24px; margin-top: 18px; }
+    .criteria-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 4px; }
+    .criteria-title h3 { font-size: 21px; margin: 0; }
+    .criteria-title span { padding: 4px 10px; color: #0d6f8e; background: #e8f7fa; border-radius: 999px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .criteria-item { padding: 22px 0; border-bottom: 1px solid #edf1f4; }
+    .criteria-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .criteria-item h4 { font-size: 17px; margin: 0 0 4px; }
+    .criteria-item > p { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+    .fields-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fields-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    .field label { display: block; margin: 0 0 6px; color: #4e6275; font-size: 14px; font-weight: 700; }
+    .field input, .field textarea, .field select { width: 100%; border: 1px solid #cfdee6; border-radius: 10px; color: var(--ink); background: #fff; padding: 10px 12px; outline: none; transition: .16s ease; }
+    .field textarea { resize: vertical; min-height: 92px; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(13,126,164,.13); }
+    .field .char-count { display: block; text-align: right; font-size: 12px; color: #8ba2b3; margin-top: 4px; }
+    
+    .bottom-actions { position: sticky; bottom: 14px; z-index: 4; display: flex; justify-content: flex-end; gap: 10px; padding: 14px; margin-top: 22px; background: rgba(255,255,255,.9); border: 1px solid var(--line); border-radius: 15px; backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(19,57,82,.1); }
+    
+    /* Dashboards & Tables */
+    .dashboard-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 20px; }
+    .metric { padding: 20px; }
+    .metric small { display: block; color: var(--muted); font-size: 14px; }
+    .metric strong { display: block; margin-top: 6px; font: 700 30px "Kanit", sans-serif; color: var(--navy); }
+    .metric strong.green { color: var(--green); }
+    
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th { padding: 13px 18px; text-align: left; color: #637589; background: #f4f8fa; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+    td { padding: 14px 18px; border-bottom: 1px solid #edf1f4; vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    .group-row td { background: #fbfdfe; font-weight: 700; color: var(--navy); border-bottom: 2px solid #e1e9ee; padding: 10px 18px; }
+    
+    .avatar { width: 36px; height: 36px; display: inline-grid; place-items: center; margin-right: 9px; vertical-align: middle; border-radius: 12px; color: #0d6988; background: #e1f5fa; font-weight: 700; overflow: hidden; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .pill { display: inline-block; padding: 4px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; }
+    .pill.gray { color: #637589; background: #eef3f6; }
+    .pill.green { color: #087257; background: #dcf5eb; }
+    .pill.gold { color: #8c5a00; background: #fff1ca; }
+    .pill.red { color: #a22d39; background: #ffe6e8; }
+    .empty { padding: 48px 24px; color: var(--muted); text-align: center; }
+    
+    /* Evaluator list */
+    .eval-list { display: grid; gap: 14px; }
+    .eval-card { display: grid; grid-template-columns: 1fr 205px auto; align-items: center; gap: 20px; padding: 20px; }
+    .eval-card h3 { font-size: 18px; margin: 0 0 2px; }
+    .eval-card p { color: var(--muted); margin: 0; font-size: 14px; }
+    .score-inline { text-align: right; }
+    .score-inline strong { display: block; color: var(--navy); font-size: 22px; }
+    .score-inline span { color: var(--muted); font-size: 13px; }
+    
+    /* Evaluation screen */
+    .eval-layout { display: grid; grid-template-columns: 1fr 320px; gap: 20px; align-items: start; }
+    .eval-main { min-width: 0; }
+    .eval-side { position: sticky; top: 88px; padding: 20px; }
+    .score-total { color: var(--navy); font-size: 38px; font-family: "Kanit"; line-height: 1; margin: 6px 0; }
+    .evaluation-item { padding: 22px; margin-bottom: 14px; }
+    .evaluation-item h3 { font-size: 19px; margin: 0 0 10px; }
+    .evidence { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .evidence > div { padding: 11px; border-radius: 10px; color: #526779; background: #f6fafb; font-size: 14px; }
+    .evidence b { display: block; color: #294b62; margin-bottom: 3px; font-size: 13px; }
+    .evidence-box { background: #eaf6fa; border: 1px solid #bce1ee; padding: 12px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .evidence-box b { color: #0a5775; font-size: 14px; margin: 0; display: block; }
+    
+    .rating { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid #edf1f4; padding-top: 15px; }
+    .rating-buttons { display: flex; gap: 7px; }
+    .rating-buttons button { width: 41px; height: 38px; border: 1px solid #cbd9e1; border-radius: 9px; color: #53697c; background: #fff; font-weight: 700; }
+    .rating-buttons button.active { color: #fff; background: var(--navy); border-color: var(--navy); box-shadow: 0 6px 12px rgba(15,61,94,.2); }
+    .item-score { white-space: nowrap; font: 700 20px "Kanit", sans-serif; color: var(--gold-dark); }
+    
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .team-member { padding: 15px; border: 1px solid #e2ebef; border-radius: 13px; background: #fbfdfe; }
+    .team-member b { display: block; font: 700 16px "Kanit", sans-serif; }
+    .team-member span { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
+    
+    /* Level Info Cards */
+    .level-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+    .level-card { border-radius: 16px; border: 1px solid var(--line); overflow: hidden; background: #fff; }
+    .level-card-head { padding: 12px 16px; font-family: "Kanit"; font-weight: 700; font-size: 16px; color: #fff; }
+    .level-card-head.blue { background: linear-gradient(135deg, #123a5d, #0c799e); }
+    .level-card-head.green { background: linear-gradient(135deg, #0e6b52, #1b9b78); }
+    .level-list { list-style: none; padding: 0; margin: 0; }
+    .level-list li { padding: 12px 16px; border-bottom: 1px solid #edf1f4; font-size: 14px; }
+    .level-list li:last-child { border-bottom: none; }
+    .level-list b { display: block; color: var(--navy); font-size: 15px; margin-bottom: 2px; }
+    
+    /* Modals & Loaders */
+    .modal { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(10,35,54,.52); backdrop-filter: blur(4px); }
+    .modal.open { display: flex; animation: fade .16s ease both; }
+    .modal-box { width: min(520px, 100%); max-height: calc(100vh - 40px); overflow: auto; padding: 26px; background: #fff; border-radius: 20px; box-shadow: 0 24px 64px rgba(10,35,54,.28); }
+    .modal-box.wide { width: min(720px, 100%); }
+    .modal-head { display: flex; justify-content: space-between; gap: 15px; align-items: flex-start; margin-bottom: 20px; }
+    .modal-head h2 { margin: 0; font-size: 24px; line-height: 1.2; }
+    .modal-head p { margin: 4px 0 0; color: var(--muted); }
+    .icon-button { width: 34px; height: 34px; border: 0; border-radius: 9px; color: #607588; background: #eff4f6; font-size: 19px; line-height: 1; }
+    
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 20px; }
+    .teacher-select { max-height: 210px; overflow: auto; padding: 8px; border: 1px solid #cfdee6; border-radius: 10px; }
+    .teacher-select label { display: flex; align-items: center; gap: 8px; padding: 7px; border-radius: 7px; font-size: 14px; }
+    .teacher-select label:hover { background: #eff9fb; }
+    
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 80; max-width: 370px; padding: 14px 17px; color: #fff; background: #123a5d; border-radius: 13px; box-shadow: 0 12px 28px rgba(15,61,94,.28); transform: translateY(130px); opacity: 0; transition: .25s ease; }
+    .toast.show { transform: none; opacity: 1; }
+    .toast.error { background: #b43c47; }
+    
+    .loading { position: fixed; inset: 0; display: none; z-index: 90; place-items: center; background: rgba(255,255,255,.75); backdrop-filter: blur(3px); }
+    .loading.show { display: grid; }
+    .loading-box { padding: 16px 24px; background: #fff; border-radius: 16px; box-shadow: var(--shadow); display: flex; align-items: center; gap: 14px; }
+    .loading-box span { font-weight: 700; color: var(--navy); font-family: "Kanit"; font-size: 18px; }
+    .pulse-dot { width: 14px; height: 14px; background: var(--blue); border-radius: 50%; animation: pulse 1.2s infinite ease-in-out; }
+    @keyframes pulse { 0% { transform: scale(0.8); opacity: 0.5; } 50% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(0.8); opacity: 0.5; } }
+    
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 34px; padding-top: 46px; }
+      .minimal-hero { min-height: auto; }
+      .hero-visual { min-height: 340px; max-width: 560px; width: 100%; }
+      .level-info-grid, .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .eval-layout { grid-template-columns: 1fr; }
+      .eval-side { position: static; }
+      .eval-card { grid-template-columns: 1fr auto; }
+      .score-inline { text-align: left; grid-column: 1; }
+      .eval-card .btn { grid-column: 2; grid-row: 1 / span 2; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 28px, 1160px); }
+      .nav-actions .btn-ghost { display: none; }
+      .brand-copy span { display: none; }
+      .minimal-hero h1 { font-size: 28px; }
+      .minimal-actions { grid-template-columns: 1fr; }
+      .level-info-grid, .team-grid, .dashboard-grid, .fields-2, .fields-3, .evidence, .form-grid { grid-template-columns: 1fr; }
+      .page-header, .summary-strip { display: block; }
+      .app-header .brand-copy { display: none; }
+      .bottom-actions .btn { flex: 1; }
+    }
+    @media print {
+      .app-header, .page-header .btn, .bottom-actions, .modal, .toast { display: none !important; }
+      body { background: #fff; }
+      .surface { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="landing" class="landing">
+    <nav class="container public-nav" aria-label="เมนูหลัก">
+      <a class="brand" href="#top" aria-label="หน้าแรก">
+        <img src="https://mwk.ac.th/wp-content/uploads/2023/11/logo-1.png" alt="โลโก้โรงเรียนแม่จันวิทยาคม" class="brand-logo">
+        <span class="brand-copy"><strong>MWK PA Portal</strong><span>ระบบประเมินผลการพัฒนางาน</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" type="button" onclick="openModal('summaryModal')">ดูรายงานผล</button>
+        <button class="btn btn-primary" type="button" onclick="openModal('loginModal')">เข้าสู่ระบบ <span>→</span></button>
+      </div>
+    </nav>
+
+    <main id="top" class="container hero minimal-hero">
+      <section>
+        <span class="eyebrow"><i></i> ปีงบประมาณ 2569</span>
+        <h1>ระบบบริหารจัดการและประเมินผลการพัฒนางานตามข้อตกลง<br><span>(Performance Agreement : PA)</span></h1>
+        <p class="minimal-school">ของข้าราชการครูและบุคลากรทางการศึกษา โรงเรียนแม่จันวิทยาคม</p>
+        <div class="minimal-actions">
+          <button class="btn btn-gold" type="button" onclick="openModal('loginModal')">เข้าสู่ระบบ</button>
+          <button class="btn btn-soft" type="button" onclick="openModal('registerTeacherModal')">ลงทะเบียนครู</button>
+          <button class="btn btn-soft" type="button" onclick="openModal('registerEvaluatorModal')">ลงทะเบียนกรรมการ</button>
+          <button class="btn btn-primary" type="button" onclick="openModal('summaryModal')">รายงานผล</button>
+        </div>
+      </section>
+
+      <aside class="hero-visual">
+        <img src="https://i.postimg.cc/rwyMtT82/d-sin-th-y-ngmi-di-t-ngch-x-2026-07-07T151139-702.png" alt="ภาพประกอบระบบ">
+      </aside>
+    </main>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <header class="app-header">
+      <div class="container">
+        <a class="brand" href="#" onclick="goHome(); return false;">
+          <img src="https://mwk.ac.th/wp-content/uploads/2023/11/logo-1.png" alt="โลโก้" class="brand-logo">
+          <span class="brand-copy"><strong>MWK PA Portal</strong><span>ปีงบประมาณ 2569</span></span>
+        </a>
+        <div class="user-menu">
+          <span id="userBadge" class="user-badge">ผู้ใช้งาน</span>
+          <button class="btn btn-ghost btn-small" type="button" onclick="logout()">ออกจากระบบ</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container app-main">
+      <section id="teacherView" class="app-view"></section>
+      <section id="evaluatorView" class="app-view"></section>
+      <section id="evaluationView" class="app-view"></section>
+      <section id="adminView" class="app-view"></section>
+      <section id="summaryView" class="app-view"></section>
+    </main>
+  </div>
+
+  <div id="loginModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-box">
+      <div class="modal-head"><div><h2 id="loginTitle">เข้าสู่ระบบ</h2><p>ใช้บัญชีที่ได้รับจากโรงเรียน</p></div><button class="icon-button" onclick="closeModal('loginModal')" aria-label="ปิด">×</button></div>
+      <form id="loginForm">
+        <div class="field"><label for="loginId">ชื่อผู้ใช้งาน</label><input id="loginId" autocomplete="username" required placeholder="กรอกชื่อผู้ใช้งาน"></div>
+        <div class="field" style="margin-top:14px"><label for="loginPassword">รหัสผ่าน</label><input id="loginPassword" type="password" autocomplete="current-password" required placeholder="กรอกรหัสผ่าน"></div>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">เข้าสู่ระบบ</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="summaryModal" class="modal" role="dialog">
+    <div class="modal-box">
+      <div class="modal-head"><div><h2>เปิดรายงานสรุป</h2><p>กรอกรหัสผ่านสำหรับดูผลการประเมิน</p></div><button class="icon-button" onclick="closeModal('summaryModal')">×</button></div>
+      <form id="summaryForm">
+        <div class="field"><label for="summaryPassword">รหัสผ่านรายงาน</label><input id="summaryPassword" type="password" required placeholder="กรอกรหัสผ่าน"></div>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">ดูรายงานผล</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="registerTeacherModal" class="modal" role="dialog">
+    <div class="modal-box wide">
+      <div class="modal-head"><div><h2>ลงทะเบียนครูผู้รับการประเมิน</h2><p>สร้างบัญชีสำหรับบันทึกและส่งข้อตกลง PA</p></div><button class="icon-button" onclick="closeModal('registerTeacherModal')">×</button></div>
+      <form id="registerTeacherForm" class="form-grid">
+        <div class="field"><label for="teacherId">ชื่อผู้ใช้</label><input id="teacherId" required placeholder="ตั้งชื่อผู้ใช้"></div>
+        <div class="field"><label for="teacherPassword">รหัสผ่าน</label><input id="teacherPassword" type="password" required placeholder="ตั้งรหัสผ่าน"></div>
+        <div class="field"><label for="teacherTitle">คำนำหน้า</label><select id="teacherTitle"><option value="">ไม่ระบุ</option><option>นาย</option><option>นาง</option><option>นางสาว</option></select></div>
+        <div class="field"><label for="teacherName">ชื่อ–สกุล</label><input id="teacherName" required placeholder="ชื่อและนามสกุล"></div>
+        <div class="field"><label for="teacherDepartment">กลุ่มสาระการเรียนรู้</label><select id="teacherDepartment" required><option value="" selected disabled>เลือกกลุ่มสาระฯ</option><option>ภาษาไทย</option><option>คณิตศาสตร์</option><option>วิทยาศาสตร์และเทคโนโลยี</option><option>สังคมศึกษา ศาสนา และวัฒนธรรม</option><option>สุขศึกษาและพลศึกษา</option><option>ศิลปะ</option><option>การงานอาชีพ</option><option>ภาษาต่างประเทศ</option><option>กิจกรรมพัฒนาผู้เรียน</option></select></div>
+        <div class="field"><label for="teacherPosition">วิทยฐานะ</label><select id="teacherPosition" required><option value="" selected disabled>เลือกวิทยฐานะ</option><option>ครูผู้ช่วย</option><option>ครู (ยังไม่มีวิทยฐานะ)</option><option>ครูชำนาญการ</option><option>ครูชำนาญการพิเศษ</option><option>ครูเชี่ยวชาญ</option><option>ครูเชี่ยวชาญพิเศษ</option></select></div>
+        <div class="full form-actions"><button class="btn btn-soft" type="button" onclick="closeModal('registerTeacherModal')">ยกเลิก</button><button class="btn btn-primary" type="submit">ลงทะเบียน</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="registerEvaluatorModal" class="modal" role="dialog">
+    <div class="modal-box wide">
+      <div class="modal-head"><div><h2>ลงทะเบียนกรรมการผู้ประเมิน</h2><p>สงวนสิทธิ์เฉพาะผู้ดูแลระบบในการสร้างบัญชีกรรมการ</p></div><button class="icon-button" onclick="closeModal('registerEvaluatorModal')">×</button></div>
+      <form id="registerEvaluatorForm" class="form-grid">
+        <div class="field full"><label for="adminAuthPassword" style="color:var(--red)">รหัสผ่านยืนยันสิทธิ์ (Admin Password)</label><input id="adminAuthPassword" type="password" required></div>
+        <div class="field"><label for="publicEvaluatorId">ชื่อผู้ใช้</label><input id="publicEvaluatorId" required placeholder="ตั้งชื่อผู้ใช้กรรมการ"></div>
+        <div class="field"><label for="publicEvaluatorPassword">รหัสผ่าน</label><input id="publicEvaluatorPassword" type="password" required placeholder="ตั้งรหัสผ่านกรรมการ"></div>
+        <div class="field"><label for="publicEvaluatorTitle">คำนำหน้า</label><select id="publicEvaluatorTitle"><option value="">ไม่ระบุ</option><option>นาย</option><option>นาง</option><option>นางสาว</option></select></div>
+        <div class="field"><label for="publicEvaluatorName">ชื่อ–สกุล</label><input id="publicEvaluatorName" required placeholder="ชื่อและนามสกุล"></div>
+        <div class="field"><label for="publicEvaluatorDepartment">กลุ่มสาระการเรียนรู้</label><select id="publicEvaluatorDepartment" required onchange="loadRegistrationTeachers()"><option value="" selected disabled>เลือกกลุ่มสาระฯ</option><option>ภาษาไทย</option><option>คณิตศาสตร์</option><option>วิทยาศาสตร์และเทคโนโลยี</option><option>สังคมศึกษา ศาสนา และวัฒนธรรม</option><option>สุขศึกษาและพลศึกษา</option><option>ศิลปะ</option><option>การงานอาชีพ</option><option>ภาษาต่างประเทศ</option><option>กิจกรรมพัฒนาผู้เรียน</option></select></div>
+        <div class="field"><label for="publicEvaluatorSchool">โรงเรียน</label><input id="publicEvaluatorSchool" placeholder="พิมพ์ชื่อสถานศึกษา"></div>
+        <div class="field full"><label>ครูที่ต้องการประเมิน</label>
+          <div class="assignment-options" style="margin-bottom:8px">
+            <label style="margin-right:12px"><input type="radio" name="evaluationScope" value="all" checked onchange="renderRegistrationTeachers()"> ประเมินทุกคนในกลุ่มสาระ</label>
+            <label><input type="radio" name="evaluationScope" value="selected" onchange="renderRegistrationTeachers()"> เลือกเฉพาะบางคน</label>
+          </div>
+          <div id="registrationTeacherList" class="teacher-select"><span style="color:#6b7f90;font-size:14px">เลือกกลุ่มสาระการเรียนรู้เพื่อดูรายชื่อครู</span></div>
+        </div>
+        <div class="full form-actions"><button class="btn btn-soft" type="button" onclick="closeModal('registerEvaluatorModal')">ยกเลิก</button><button class="btn btn-primary" type="submit">ลงทะเบียนกรรมการ</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <div id="loading" class="loading">
+    <div class="loading-box"><div class="pulse-dot"></div><span id="loadingMessage">กำลังดำเนินการ...</span></div>
+  </div>
+  
+  <input type="file" id="profileUploadInput" class="hidden" accept="image/jpeg, image/png">
+
+  <script>
+    const CONFIG = {
+      YEAR: '2569',
+      WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbz53h18z61miLummD5himsYDai9oH0UANAOePFmQRI_OknWhtu_LueChVh8yAzQSKHO/exec'
+    };
+
+    const CRITERIA = [
+      { id: '1.1', section: 1, max: 4, title: '1.1 สร้างและหรือพัฒนาหลักสูตร' },
+      { id: '1.2', section: 1, max: 4, title: '1.2 ออกแบบการจัดการเรียนรู้' },
+      { id: '1.3', section: 1, max: 4, title: '1.3 จัดกิจกรรมการเรียนรู้' },
+      { id: '1.4', section: 1, max: 4, title: '1.4 สร้างและหรือพัฒนาสื่อ นวัตกรรม เทคโนโลยี และแหล่งเรียนรู้' },
+      { id: '1.5', section: 1, max: 4, title: '1.5 วัดและประเมินผลการเรียนรู้' },
+      { id: '1.6', section: 1, max: 4, title: '1.6 ศึกษา วิเคราะห์ สังเคราะห์ เพื่อแก้ปัญหา หรือพัฒนาการเรียนรู้' },
+      { id: '1.7', section: 1, max: 4, title: '1.7 จัดบรรยากาศที่ส่งเสริมและพัฒนาผู้เรียน' },
+      { id: '1.8', section: 1, max: 4, title: '1.8 อบรมและพัฒนาคุณลักษณะที่ดีของผู้เรียน' },
+      { id: '2.1', section: 1, max: 4, title: '2.1 จัดทำข้อมูลสารสนเทศของผู้เรียนและรายวิชา' },
+      { id: '2.2', section: 1, max: 4, title: '2.2 ดำเนินการตามระบบดูแลช่วยเหลือผู้เรียน' },
+      { id: '2.3', section: 1, max: 4, title: '2.3 ปฏิบัติงานวิชาการและงานอื่น ๆ ของสถานศึกษา' },
+      { id: '2.4', section: 1, max: 4, title: '2.4 ประสานความร่วมมือกับผู้ปกครอง ภาคีเครือข่าย และหรือสถานประกอบการ' },
+      { id: '3.1', section: 1, max: 4, title: '3.1 พัฒนาตนเองอย่างเป็นระบบและต่อเนื่อง' },
+      { id: '3.2', section: 1, max: 4, title: '3.2 มีส่วนร่วมในการแลกเปลี่ยนเรียนรู้ทางวิชาชีพ' },
+      { id: '3.3', section: 1, max: 4, title: '3.3 นำความรู้ ความสามารถ และทักษะจากการพัฒนาตนเองมาใช้' },
+      { id: 'pa_1', section: 2, max: 20, title: '1. วิธีดำเนินการ' },
+      { id: 'pa_2_1', section: 2, max: 10, title: '2.1 ผลลัพธ์เชิงปริมาณ' },
+      { id: 'pa_2_2', section: 2, max: 10, title: '2.2 ผลลัพธ์เชิงคุณภาพ' }
+    ];
+
+    const state = { token: '', user: null, data: null, evalTeacher: null, scores: {}, summary: null, registrationTeachers: [] };
+
+    function esc(value) {
+      return String(value === undefined || value === null ? '' : value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+    function fullName(person) { return String(person.title || '') + String(person.name || ''); }
+    function initials(person) { return fullName(person).trim().slice(0, 2) || 'MW'; }
+    
+    function showLoading(message) { 
+      document.getElementById('loadingMessage').textContent = message || 'กำลังดำเนินการ...'; 
+      document.getElementById('loading').classList.add('show'); 
+    }
+    function hideLoading() { document.getElementById('loading').classList.remove('show'); }
+    
+    let toastTimer;
+    function notify(message, error) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = 'toast show' + (error ? ' error' : '');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function() { toast.className = 'toast'; }, 3600);
+    }
+    
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function setView(id) {
+      document.querySelectorAll('.app-view').forEach(function(view) { view.classList.remove('active'); });
+      const view = document.getElementById(id);
+      if (view) view.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function invoke(action, payload) {
+      payload = payload || {};
+      if (CONFIG.WEB_APP_URL) {
+        return fetch(CONFIG.WEB_APP_URL, {
+          method: 'POST', body: JSON.stringify({ action: action, payload: payload })
+        }).then(function(response) { return response.json(); });
+      }
+      return Promise.reject(new Error('ไม่ได้ตั้งค่า WEB_APP_URL'));
+    }
+
+    async function loadDashboard() {
+      const result = await invoke('dashboard', { token: state.token });
+      if (!result.success) throw new Error(result.message);
+      state.data = result.data;
+      return result.data;
+    }
+    
+    async function login(event) {
+      event.preventDefault();
+      showLoading('กำลังเข้าสู่ระบบ...');
+      try {
+        const result = await invoke('login', {
+          id: document.getElementById('loginId').value.trim(),
+          password: document.getElementById('loginPassword').value
+        });
+        if (!result.success) throw new Error(result.message);
+        state.token = result.token;
+        state.user = result.user;
+        closeModal('loginModal');
+        document.getElementById('loginForm').reset();
+        await loadDashboard();
+        enterPortal();
+        notify('ยินดีต้อนรับ ' + fullName(state.user));
+      } catch (error) {
+        notify(error.message || 'ไม่สามารถเข้าสู่ระบบได้', true);
+      } finally {
+        hideLoading();
+      }
+    }
+    
+    async function loginSummary(event) {
+      event.preventDefault();
+      showLoading('กำลังเปิดรายงาน...');
+      try {
+        const result = await invoke('summaryLogin', { password: document.getElementById('summaryPassword').value });
+        if (!result.success) throw new Error(result.message);
+        state.token = result.token;
+        state.user = result.user;
+        closeModal('summaryModal');
+        document.getElementById('summaryForm').reset();
+        await loadSummary();
+        enterPortal();
+      } catch (error) {
+        notify(error.message || 'ไม่สามารถเปิดรายงานได้', true);
+      } finally {
+        hideLoading();
+      }
+    }
+    
+    function enterPortal() {
+      document.getElementById('landing').classList.add('hidden');
+      document.getElementById('appShell').classList.remove('hidden');
+      document.getElementById('userBadge').textContent = fullName(state.user) + ' · ' + roleLabel(state.user.role);
+      if (state.user.role === 'teacher') renderTeacher();
+      else if (state.user.role === 'evaluator') renderEvaluator();
+      else if (state.user.role === 'admin') renderAdmin();
+      else renderSummary();
+    }
+    
+    function goHome() {
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('landing').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    async function logout() {
+      try { if (state.token) await invoke('logout', { token: state.token }); } catch (error) {}
+      state.token = ''; state.user = null; state.data = null; state.summary = null; state.evalTeacher = null; state.scores = {};
+      goHome();
+      notify('ออกจากระบบแล้ว');
+    }
+    
+    function roleLabel(role) {
+      return { teacher: 'ครูผู้รับการประเมิน', evaluator: 'กรรมการ', admin: 'ผู้ดูแลระบบ', summary: 'รายงานผล' }[role] || role;
+    }
+
+    async function registerTeacher(event) {
+      event.preventDefault();
+      showLoading('กำลังลงทะเบียน...');
+      try {
+        const result = await invoke('registerTeacher', {
+          id: document.getElementById('teacherId').value.trim(),
+          password: document.getElementById('teacherPassword').value,
+          title: document.getElementById('teacherTitle').value,
+          name: document.getElementById('teacherName').value.trim(),
+          department: document.getElementById('teacherDepartment').value.trim(),
+          position: document.getElementById('teacherPosition').value.trim()
+        });
+        if (!result.success) throw new Error(result.message);
+        closeModal('registerTeacherModal');
+        document.getElementById('registerTeacherForm').reset();
+        notify(result.message);
+      } catch (error) {
+        notify(error.message || 'ไม่สามารถลงทะเบียนได้', true);
+      } finally {
+        hideLoading();
+      }
+    }
+
+    async function registerPublicEvaluator(event) {
+      event.preventDefault();
+      const adminAuth = document.getElementById('adminAuthPassword').value;
+      if (adminAuth !== 'pamwk2569') {
+        notify('รหัสผ่านผู้ดูแลระบบไม่ถูกต้อง', true);
+        return;
+      }
+      const scopeNode = document.querySelector('input[name="evaluationScope"]:checked');
+      const assignAll = !scopeNode || scopeNode.value === 'all';
+      const teacherIds = assignAll
+        ? state.registrationTeachers.map(function(t) { return t.id; })
+        : Array.from(document.querySelectorAll('#registrationTeacherList input:checked')).map(function(i) { return i.value; });
+      if (!teacherIds.length) { notify('ยังไม่ได้เลือกรายชื่อครู', true); return; }
+      
+      showLoading('กำลังบันทึกกรรมการ...');
+      try {
+        const result = await invoke('registerEvaluatorPublic', {
+          id: document.getElementById('publicEvaluatorId').value.trim(),
+          password: document.getElementById('publicEvaluatorPassword').value,
+          title: document.getElementById('publicEvaluatorTitle').value,
+          name: document.getElementById('publicEvaluatorName').value.trim(),
+          department: document.getElementById('publicEvaluatorDepartment').value,
+          school: document.getElementById('publicEvaluatorSchool').value.trim(),
+          assignAll: assignAll,
+          teacherIds: teacherIds
+        });
+        if (!result.success) throw new Error(result.message);
+        closeModal('registerEvaluatorModal');
+        document.getElementById('registerEvaluatorForm').reset();
+        state.registrationTeachers = [];
+        document.getElementById('registrationTeacherList').innerHTML = '<span style="color:#6b7f90;font-size:14px">เลือกกลุ่มสาระการเรียนรู้เพื่อดูรายชื่อครู</span>';
+        notify(result.message);
+      } catch (error) {
+        notify(error.message || 'ไม่สามารถลงทะเบียนกรรมการได้', true);
+      } finally {
+        hideLoading();
+      }
+    }
+
+    async function loadRegistrationTeachers() {
+      const department = document.getElementById('publicEvaluatorDepartment').value;
+      const list = document.getElementById('registrationTeacherList');
+      state.registrationTeachers = [];
+      if (!department) return;
+      list.innerHTML = '<span style="color:#6b7f90;font-size:14px">กำลังดึงรายชื่อ...</span>';
+      try {
+        const result = await invoke('getRegistrationTeachers', { department: department });
+        if (!result.success) throw new Error(result.message);
+        state.registrationTeachers = result.teachers || [];
+        renderRegistrationTeachers();
+      } catch (error) {
+        list.innerHTML = '<span style="color:#b33d48;font-size:14px">ไม่สามารถดึงรายชื่อได้</span>';
+      }
+    }
+
+    function renderRegistrationTeachers() {
+      const list = document.getElementById('registrationTeacherList');
+      const scopeNode = document.querySelector('input[name="evaluationScope"]:checked');
+      const selectAll = !scopeNode || scopeNode.value === 'all';
+      if (!state.registrationTeachers.length) {
+        list.innerHTML = '<span style="color:#6b7f90;font-size:14px">ไม่มีครูในกลุ่มสาระนี้</span>'; return;
+      }
+      list.innerHTML = state.registrationTeachers.map(function(t) {
+        return '<label' + (selectAll ? ' class="disabled"' : '') + '><input type="checkbox" value="' + esc(t.id) + '"' + (selectAll ? ' checked disabled' : '') + '><span>' + esc(fullName(t)) + '</span></label>';
+      }).join('');
+    }
+
+    function parseItems(pa) {
+      if (!pa || !pa.itemsJson) return {};
+      try { return JSON.parse(pa.itemsJson); } catch (e) { return {}; }
+    }
+
+    function renderTeacher() {
+      const pa = state.data.pa || {};
+      const items = parseItems(pa);
+      const filled = CRITERIA.filter(function(c) {
+        const item = items[c.id] || {};
+        return item.expected || item.actual || item.evidenceUrl;
+      }).length;
+      
+      const avatarHtml = state.user.profileUrl 
+        ? '<img src="' + esc(state.user.profileUrl) + '" alt="Profile">'
+        : '<span>' + esc(initials(state.user)) + '</span>';
+
+      let html = '<div class="page-header"><div><h2>บันทึกข้อตกลง PA</h2><p>บันทึกผลที่คาดหวัง ผลการปฏิบัติงาน และหลักฐานประกอบให้ครบถ้วน</p></div><span class="pill ' + (pa.status === 'submitted' ? 'green' : 'gold') + '">' + (pa.status === 'submitted' ? 'ส่งให้กรรมการแล้ว' : 'ฉบับร่าง') + '</span></div>';
+      
+      html += '<div class="surface profile-card"><div class="profile-pic-wrap" title="คลิกเพื่อเปลี่ยนรูปโปรไฟล์">' + avatarHtml + '<button class="upload-btn" onclick="triggerProfileUpload()">✏️ เปลี่ยนรูป</button></div><div class="profile-info"><h3>' + esc(fullName(state.user)) + '</h3><p>' + esc(state.user.department || 'ไม่ระบุกลุ่มสาระ') + ' · ' + esc(state.user.position || 'ไม่ระบุวิทยฐานะ') + '</p></div></div>';
+      
+      html += '<div class="surface summary-strip"><div><strong>ความคืบหน้าของเอกสาร</strong><p id="completionLabel">บันทึกแล้ว ' + filled + ' จาก ' + CRITERIA.length + ' รายการ</p></div><div style="min-width:160px"><div class="progress" style="height:9px;border-radius:9px;background:#e5edf1;overflow:hidden"><i id="completionBar" style="display:block;height:100%;background:var(--blue);width:' + Math.round(filled / CRITERIA.length * 100) + '%"></i></div></div></div>';
+      
+      html += '<div class="level-info-grid"><div class="level-card"><div class="level-card-head blue">ก. กรณีที่ยังไม่มีวิทยฐานะ</div><ul class="level-list"><li><b>ครูผู้ช่วย</b>ปฏิบัติและเรียนรู้ (Execute & Learn)</li><li><b>ครู</b>ปรับประยุกต์ (Apply & Adapt)</li></ul></div><div class="level-card"><div class="level-card-head green">ข. กรณีที่มีวิทยฐานะ</div><ul class="level-list"><li><b>ครูชำนาญการ</b>แก้ไขปัญหา (Solve the Problem)</li><li><b>ครูชำนาญการพิเศษ</b>ริเริ่ม พัฒนา (Originate & Improve)</li><li><b>ครูเชี่ยวชาญ</b>คิดค้น ปรับเปลี่ยน (Invent & Transform)</li><li><b>ครูเชี่ยวชาญพิเศษ</b>สร้างการเปลี่ยนแปลง (Create an Impact)</li></ul></div></div>';
+      
+      html += '<div class="surface criteria-group"><div class="criteria-title"><h3>ข้อมูลผู้รับการประเมิน (สำหรับออกรายงาน)</h3><span>กรอกให้ครบถ้วน</span></div><div class="fields-2" style="margin-top:16px"><div class="field"><label>สถานศึกษา</label><input id="teacher_school" value="' + esc(items.profile_school || 'โรงเรียนแม่จันวิทยาคม') + '"></div><div class="field"><label>สังกัด</label><input id="teacher_affiliation" value="' + esc(items.profile_affiliation || 'สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาเชียงราย') + '"></div><div class="field"><label>รับเงินเดือนในอันดับ (คศ.)</label><input id="teacher_ks" placeholder="เช่น คศ.1, คศ.2" value="' + esc(items.profile_ks || '') + '"></div><div class="field"><label>อัตราเงินเดือน (บาท)</label><input id="teacher_salary" type="number" placeholder="เช่น 25000" value="' + esc(items.profile_salary || '') + '"></div><div class="field"><label>ภาระงาน</label><select id="teacher_workload"><option value="เป็นไปตามที่ ก.ค.ศ. กำหนด"' + (items.profile_workload === 'เป็นไปตามที่ ก.ค.ศ. กำหนด' ? ' selected' : '') + '>เป็นไปตามที่ ก.ค.ศ. กำหนด</option><option value="ไม่เป็นไปตามที่ ก.ค.ศ. กำหนด"' + (items.profile_workload === 'ไม่เป็นไปตามที่ ก.ค.ศ. กำหนด' ? ' selected' : '') + '>ไม่เป็นไปตามที่ ก.ค.ศ. กำหนด</option></select></div></div></div>';
+      
+      html += '<div class="surface form-card" style="margin-top:20px; border-left: 4px solid var(--blue);"><div class="criteria-title"><h3>เอกสารบันทึกข้อตกลง PA</h3><span style="background:var(--blue);color:#fff">จำเป็นต้องระบุ</span></div><div class="field" style="margin-top:16px"><label for="paDocument">ลิงก์ Google Drive หรือเอกสารออนไลน์ฉบับเต็ม</label><input id="paDocument" type="url" placeholder="https://drive.google.com/..." required value="' + esc(pa.paDocLink || '') + '"></div></div>';
+      
+      [1, 2].forEach(function(section) {
+        const title = section === 1 ? 'ส่วนที่ 1 · ข้อตกลงตามมาตรฐานตำแหน่ง' : 'ส่วนที่ 2 · ประเด็นท้าทายในการพัฒนาผลลัพธ์ผู้เรียน';
+        const points = section === 1 ? '60 คะแนน' : '40 คะแนน';
+        html += '<div class="surface criteria-group"><div class="criteria-title"><h3>' + title + '</h3><span>' + points + '</span></div>';
+        CRITERIA.filter(function(c) { return c.section === section; }).forEach(function(c) {
+          const item = items[c.id] || {};
+          html += '<article class="criteria-item"><h4>' + esc(c.title) + '</h4><div class="fields-2" style="margin-top:10px"><div class="field"><label>ผลที่คาดหวัง</label><textarea id="expected_' + c.id + '" maxlength="500" oninput="updateCompletion()">' + esc(item.expected || '') + '</textarea><span class="char-count">ไม่เกิน 500 ตัวอักษร</span></div><div class="field"><label>ผลการปฏิบัติงาน</label><textarea id="actual_' + c.id + '" maxlength="500" oninput="updateCompletion()">' + esc(item.actual || '') + '</textarea><span class="char-count">ไม่เกิน 500 ตัวอักษร</span></div></div><div class="field" style="margin-top:14px"><label>ลิงก์หลักฐานประกอบ (ถ้ามี)</label><input id="evidence_' + c.id + '" type="url" oninput="updateCompletion()" placeholder="https://..." value="' + esc(item.evidenceUrl || '') + '"></div></article>';
+        });
+        html += '</div>';
+      });
+      html += '<div class="bottom-actions"><button class="btn btn-primary" type="button" onclick="savePA()">บันทึกข้อมูลและส่งให้กรรมการ</button></div>';
+      
+      document.getElementById('teacherView').innerHTML = html;
+      setView('teacherView');
+    }
+
+    function updateCompletion() {
+      let count = 0;
+      CRITERIA.forEach(function(c) {
+        if (document.getElementById('expected_' + c.id).value.trim() || document.getElementById('actual_' + c.id).value.trim() || document.getElementById('evidence_' + c.id).value.trim()) count++;
+      });
+      const pct = Math.round(count / CRITERIA.length * 100);
+      document.getElementById('completionLabel').textContent = 'บันทึกแล้ว ' + count + ' จาก ' + CRITERIA.length + ' รายการ';
+      document.getElementById('completionBar').style.width = pct + '%';
+    }
+
+    async function savePA() {
+      const paLink = document.getElementById('paDocument').value.trim();
+      if (!paLink) { notify('กรุณาระบุลิงก์เอกสารบันทึกข้อตกลง PA ก่อนบันทึก', true); document.getElementById('paDocument').focus(); return; }
+      
+      const items = {
+        profile_school: document.getElementById('teacher_school').value.trim(),
+        profile_affiliation: document.getElementById('teacher_affiliation').value.trim(),
+        profile_ks: document.getElementById('teacher_ks').value.trim(),
+        profile_salary: document.getElementById('teacher_salary').value.trim(),
+        profile_workload: document.getElementById('teacher_workload').value
+      };
+      
+      CRITERIA.forEach(function(c) {
+        items[c.id] = {
+          expected: document.getElementById('expected_' + c.id).value.trim(),
+          actual: document.getElementById('actual_' + c.id).value.trim(),
+          evidenceUrl: document.getElementById('evidence_' + c.id).value.trim()
+        };
+      });
+      
+      showLoading('กำลังบันทึกข้อมูล...');
+      try {
+        const result = await invoke('savePA', { token: state.token, paDocLink: paLink, items: items });
+        if (!result.success) throw new Error(result.message);
+        await loadDashboard();
+        renderTeacher();
+        notify('บันทึกข้อมูลสำเร็จ');
+      } catch (error) {
+        notify(error.message || 'บันทึกไม่สำเร็จ', true);
+      } finally {
+        hideLoading();
+      }
+    }
+
+    function triggerProfileUpload() { document.getElementById('profileUploadInput').click(); }
+    document.getElementById('profileUploadInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = async function() {
+          const canvas = document.createElement('canvas');
+          const max = 400;
+          let w = img.width, h = img.height;
+          if (w > h) { if (w > max) { h *= max / w; w = max; } } else { if (h > max) { w *= max / h; h = max; } }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const base64 = canvas.toDataURL('image/jpeg', 0.85);
+          
+          showLoading('กำลังอัปโหลดรูปภาพ...');
+          try {
+            const res = await invoke('uploadProfile', { token: state.token, base64: base64, filename: state.user.id + '.jpg' });
+            if (!res.success) throw new Error(res.message);
+            state.user.profileUrl = res.url;
+            await loadDashboard();
+            renderTeacher();
+            notify('เปลี่ยนรูปโปรไฟล์สำเร็จ');
+          } catch(err) {
+            notify(err.message, true);
+          } finally {
+            hideLoading();
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function evaluatorScores(teacherId) { return state.data.scores.filter(function(s) { return String(s.teacherId) === String(teacherId); }); }
+    function totalScore(scores) { return scores.reduce(function(t, s) { return t + Number(s.score || 0); }, 0); }
+    function scoreLevel(score, max) { if (!score) return 0; if (max === 4) return Math.round(score); if (max === 10) return Math.round(score / 2.5); return Math.round(score / 5); }
+    function pointsFromLevel(level, max) { if (max === 4) return level; if (max === 10) return level * 2.5; return level * 5; }
+
+    function renderEvaluator() {
+      const teachers = state.data.teachers || [];
+      let html = '<div class="page-header"><div><h2>รายการประเมิน</h2><p>เลือกครูที่ได้รับมอบหมายเพื่อดูข้อมูลและบันทึกคะแนน</p></div><span class="pill gray">' + teachers.length + ' รายชื่อ</span></div>';
+      
+      html += '<section class="surface form-card" style="margin-bottom:24px"><div class="summary-head" style="padding:0 0 16px"><h3>ข้อมูลกรรมการผู้ประเมิน</h3></div><div class="team-grid"><article class="team-member"><b>' + esc(fullName(state.user)) + '</b><span>' + esc(state.user.department || 'ไม่ระบุกลุ่มสาระ') + '</span><span>' + esc(state.user.position || 'กรรมการประเมิน') + '</span></article></div></section>';
+      
+      html += '<h3 style="margin-top: 24px; margin-bottom: 16px; font-family: Kanit, sans-serif; font-size: 20px;">ข้อมูลครูที่ท่านได้ประเมิน</h3>';
+      
+      if (!teachers.length) {
+        html += '<div class="surface empty"><b>ยังไม่มีรายชื่อที่ได้รับมอบหมาย</b>โปรดติดต่อผู้ดูแลระบบเพื่อกำหนดครูที่ต้องประเมิน</div>';
+      } else {
+        html += '<div class="eval-list">';
+        teachers.forEach(function(t) {
+          const scores = evaluatorScores(t.id);
+          const total = totalScore(scores);
+          const comp = scores.length === CRITERIA.length;
+          const av = t.profileUrl ? '<img src="' + esc(t.profileUrl) + '">' : esc(initials(t));
+          html += '<article class="surface eval-card"><div><h3><span class="avatar">' + av + '</span>' + esc(fullName(t)) + '</h3><p>' + esc(t.department || 'ไม่ระบุกลุ่มสาระ') + ' · ' + esc(t.position || 'ไม่ระบุวิทยฐานะ') + '</p></div><div class="score-inline"><strong>' + (scores.length ? total.toFixed(2) : '–') + '</strong><span>' + (comp ? 'ให้คะแนนครบแล้ว' : 'ยังประเมินไม่ครบ') + '</span></div><button class="btn btn-primary btn-small" onclick="openEvaluation(\'' + esc(t.id) + '\')">' + (scores.length ? 'แก้ไขการประเมิน' : 'เริ่มประเมิน') + '</button></article>';
+        });
+        html += '</div>';
+      }
+      document.getElementById('evaluatorView').innerHTML = html;
+      setView('evaluatorView');
+    }
+
+    function openEvaluation(teacherId) {
+      const teacher = state.data.teachers.find(function(t) { return String(t.id) === String(teacherId); });
+      if (!teacher) return;
+      state.evalTeacher = teacher;
+      state.scores = {};
+      evaluatorScores(teacher.id).forEach(function(s) { state.scores[s.criteriaId] = Number(s.score); });
+      const pa = (state.data.pas || []).find(function(p) { return String(p.teacherId) === String(teacher.id) && String(p.year) === CONFIG.YEAR; }) || {};
+      const items = parseItems(pa);
+      
+      let html = '<div class="page-header"><div><button class="btn btn-ghost btn-small" onclick="renderEvaluator()">← กลับ</button><h2 style="margin-top:12px">ประเมิน ' + esc(fullName(teacher)) + '</h2><p>' + esc(teacher.department || '-') + ' · ' + esc(teacher.position || '-') + '</p></div></div>';
+      
+      html += '<div class="level-info-grid"><div class="level-card"><div class="level-card-head blue">ก. กรณีที่ยังไม่มีวิทยฐานะ</div><ul class="level-list"><li><b>ครูผู้ช่วย</b>ปฏิบัติและเรียนรู้ (Execute & Learn)</li><li><b>ครู</b>ปรับประยุกต์ (Apply & Adapt)</li></ul></div><div class="level-card"><div class="level-card-head green">ข. กรณีที่มีวิทยฐานะ</div><ul class="level-list"><li><b>ครูชำนาญการ</b>แก้ไขปัญหา (Solve the Problem)</li><li><b>ครูชำนาญการพิเศษ</b>ริเริ่ม พัฒนา (Originate & Improve)</li><li><b>ครูเชี่ยวชาญ</b>คิดค้น ปรับเปลี่ยน (Invent & Transform)</li><li><b>ครูเชี่ยวชาญพิเศษ</b>สร้างการเปลี่ยนแปลง (Create an Impact)</li></ul></div></div>';
+      
+      html += '<div class="eval-layout"><div class="eval-main">';
+      if (pa.paDocLink) {
+        html += '<div style="padding:24px;background:linear-gradient(135deg,#fcf2d9,#f4df9c);border-radius:18px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 8px 24px rgba(217,149,20,.15)"><div style="color:#79520a"><h3 style="margin:0;font-size:22px">เอกสารบันทึกข้อตกลง PA ฉบับเต็ม</h3><p style="margin:2px 0 0">อ้างอิงข้อมูลฉบับเต็มของครูผู้รับการประเมินได้ที่นี่</p></div><a class="btn btn-primary" style="background:#573900;box-shadow:none" target="_blank" rel="noopener" href="' + esc(pa.paDocLink) + '">เปิดเอกสาร PA ↗</a></div>';
+      } else {
+        html += '<div class="notice">ครูยังไม่ได้แนบลิงก์เอกสารบันทึกข้อตกลง PA</div>';
+      }
+      
+      [1, 2].forEach(function(section) {
+        html += '<h3 style="font-size:20px;margin:22px 0 10px">' + (section === 1 ? 'ส่วนที่ 1 · มาตรฐานตำแหน่ง' : 'ส่วนที่ 2 · ประเด็นท้าทาย') + '</h3>';
+        CRITERIA.filter(function(c) { return c.section === section; }).forEach(function(c) {
+          const item = items[c.id] || {};
+          const score = Number(state.scores[c.id] || 0);
+          html += '<article class="surface evaluation-item"><h3>' + esc(c.title) + ' <span class="pill gray">เต็ม ' + c.max + '</span></h3>';
+          html += '<div class="evidence"><div><b>ผลที่คาดหวัง</b>' + esc(item.expected || '-') + '</div><div><b>ผลการปฏิบัติงาน</b>' + esc(item.actual || '-') + '</div></div>';
+          if (item.evidenceUrl) html += '<div class="evidence-box"><b>เอกสารหลักฐานประกอบตัวชี้วัดนี้</b><a class="btn btn-blue btn-small" target="_blank" rel="noopener" href="' + esc(item.evidenceUrl) + '">ดูหลักฐาน ↗</a></div>';
+          
+          html += '<div class="rating"><div><b>เลือกผลการประเมิน (1-4)</b><div class="rating-buttons" style="margin-top:8px">';
+          [1, 2, 3, 4].forEach(function(lvl) {
+            html += '<button id="rate_' + c.id + '_' + lvl + '" class="' + (scoreLevel(score, c.max) === lvl ? 'active' : '') + '" onclick="setLevel(\'' + c.id + '\',' + lvl + ',' + c.max + ')">' + lvl + '</button>';
+          });
+          html += '</div></div><div class="item-score" id="score_' + c.id + '">' + score.toFixed(2) + ' / ' + c.max + '</div></div></article>';
+        });
+      });
+      
+      html += '</div><aside class="surface eval-side"><h3>ผลการประเมิน</h3><div class="score-total" id="evaluationTotal">0.00</div><p style="margin:0;color:var(--muted)">คะแนนรวมจาก 100 คะแนน</p><div class="progress" style="margin:13px 0;height:9px;background:#e5edf1;border-radius:9px;overflow:hidden"><i id="evaluationProgress" style="display:block;height:100%;background:var(--green);width:0%"></i></div><p id="evaluationCount" style="color:var(--muted);font-size:14px">ให้คะแนนแล้ว 0 / ' + CRITERIA.length + '</p><ul class="level-list" style="margin-top:16px;color:#5f7284"><li><b>1</b> ต่ำกว่าที่คาดหวังมาก</li><li><b>2</b> ต่ำกว่าที่คาดหวัง</li><li><b>3</b> ตามที่คาดหวัง</li><li><b>4</b> สูงกว่าที่คาดหวัง</li></ul><button class="btn btn-primary" style="width:100%;margin-top:20px" onclick="saveScores()">บันทึกคะแนน</button></aside></div>';
+      
+      document.getElementById('evaluationView').innerHTML = html;
+      updateEvaluationTotal();
+      setView('evaluationView');
+    }
+
+    function setLevel(id, level, max) {
+      state.scores[id] = pointsFromLevel(level, max);
+      [1, 2, 3, 4].forEach(function(n) {
+        const btn = document.getElementById('rate_' + id + '_' + n);
+        if (btn) btn.classList.toggle('active', n === level);
+      });
+      document.getElementById('score_' + id).textContent = state.scores[id].toFixed(2) + ' / ' + max;
+      updateEvaluationTotal();
+    }
+    function updateEvaluationTotal() {
+      let total = 0, count = 0;
+      Object.keys(state.scores).forEach(function(k) { total += state.scores[k]; count++; });
+      const n = document.getElementById('evaluationTotal');
+      if (n) n.textContent = total.toFixed(2);
+      const p = document.getElementById('evaluationProgress');
+      if (p) p.style.width = Math.min(100, total) + '%';
+      const c = document.getElementById('evaluationCount');
+      if (c) c.textContent = 'ให้คะแนนแล้ว ' + count + ' / ' + CRITERIA.length + ' ข้อ';
+    }
+
+    async function saveScores() {
+      if (Object.keys(state.scores).length !== CRITERIA.length) { notify('กรุณาประเมินให้ครบทุกข้อ', true); return; }
+      showLoading('กำลังบันทึก...');
+      try {
+        const rows = CRITERIA.map(function(c) { return { criteriaId: c.id, score: state.scores[c.id] }; });
+        const res = await invoke('saveScores', { token: state.token, teacherId: state.evalTeacher.id, scores: rows });
+        if (!res.success) throw new Error(res.message);
+        await loadDashboard();
+        renderEvaluator();
+        notify('บันทึกสำเร็จ');
+      } catch (err) { notify(err.message, true); } finally { hideLoading(); }
+    }
+
+    function renderAdmin() {
+      const users = state.data.users || [];
+      const teachers = users.filter(function(u) { return u.role === 'teacher'; });
+      const evaluators = users.filter(function(u) { return u.role === 'evaluator'; });
+      const submitted = (state.data.pas || []).filter(function(p) { return p.status === 'submitted'; }).length;
+      
+      let html = '<div class="page-header"><div><h2>ภาพรวมผู้ดูแลระบบ</h2><p>จัดการผู้ใช้งาน และติดตามสถานะ</p></div><button class="btn btn-primary" onclick="openAdminSummary()">ดูรายงานผล</button></div>';
+      html += '<div class="dashboard-grid"><article class="surface metric"><small>ครูผู้รับการประเมิน</small><strong>' + teachers.length + '</strong></article><article class="surface metric"><small>กรรมการประเมิน</small><strong>' + evaluators.length + '</strong></article><article class="surface metric"><small>ส่งข้อตกลง PA แล้ว</small><strong class="green">' + submitted + '</strong></article></div>';
+      
+      html += '<section class="surface" style="margin-top:20px"><div class="summary-head" style="padding:22px;display:flex;justify-content:space-between"><div><h3 style="margin:0;font-size:20px">รายชื่อครูทั้งหมด</h3></div><span class="pill gray">' + teachers.length + ' คน</span></div><div class="table-wrap"><table><thead><tr><th>ครูผู้รับการประเมิน</th><th>กลุ่มสาระ</th><th>วิทยฐานะ</th><th>สถานะ PA</th></tr></thead><tbody>';
+      teachers.forEach(function(t) {
+        const p = (state.data.pas || []).find(function(i) { return String(i.teacherId) === String(t.id); });
+        const av = t.profileUrl ? '<img src="' + esc(t.profileUrl) + '">' : esc(initials(t));
+        html += '<tr><td><span class="avatar">' + av + '</span>' + esc(fullName(t)) + '</td><td>' + esc(t.department || '-') + '</td><td>' + esc(t.position || '-') + '</td><td><span class="pill ' + (p ? 'green' : 'gray') + '">' + (p ? 'ส่งแล้ว' : 'ยังไม่ส่ง') + '</span></td></tr>';
+      });
+      html += '</tbody></table></div></section>';
+      
+      document.getElementById('adminView').innerHTML = html;
+      setView('adminView');
+    }
+
+    async function openAdminSummary() {
+      showLoading('กำลังเปิดรายงาน...');
+      try { await loadSummary(); renderSummary(); } catch(e) { notify(e.message, true); } finally { hideLoading(); }
+    }
+    
+    async function loadSummary() {
+      const res = await invoke('summary', { token: state.token });
+      if (!res.success) throw new Error(res.message);
+      state.summary = res.data;
+    }
+
+    function renderSummary() {
+      const data = state.summary || { users: [], evaluators: [], scores: [], pas: [] };
+      const filterDept = document.getElementById('deptFilter') ? document.getElementById('deptFilter').value : 'all';
+      
+      let teachers = data.users.filter(function(u) { return u.role === 'teacher'; });
+      if (filterDept !== 'all') teachers = teachers.filter(function(t) { return t.department === filterDept; });
+      
+      const depts = Array.from(new Set(data.users.filter(function(u) { return u.role === 'teacher' && u.department; }).map(function(t) { return t.department; }))).sort();
+      
+      let html = '<div class="page-header"><div><h2>รายงานสรุปผลการประเมิน</h2><p>ดาวน์โหลดแบบฟอร์ม PA เป็นรายบุคคล</p></div><div style="display:flex;gap:10px"><select id="deptFilter" class="btn btn-soft" onchange="renderSummary()" style="appearance:none;padding-right:30px;min-width:200px"><option value="all">แสดงทุกกลุ่มสาระ</option>';
+      depts.forEach(function(d) { html += '<option value="' + esc(d) + '"' + (filterDept === d ? ' selected' : '') + '>' + esc(d) + '</option>'; });
+      html += '</select></div></div>';
+      
+      html += '<section class="surface"><div class="table-wrap"><table><thead><tr><th>ครูผู้รับการประเมิน</th><th>การประเมิน</th><th>คะแนนเฉลี่ย</th><th>ดาวน์โหลดเอกสาร (Word)</th></tr></thead><tbody>';
+      
+      if (!teachers.length) html += '<tr><td colspan="4" class="empty">ไม่มีข้อมูล</td></tr>';
+      
+      const grouped = {};
+      teachers.forEach(function(t) {
+        if (!grouped[t.department]) grouped[t.department] = [];
+        grouped[t.department].push(t);
+      });
+      
+      Object.keys(grouped).sort().forEach(function(dept) {
+        html += '<tr class="group-row"><td colspan="4">📁 กลุ่มสาระการเรียนรู้: ' + esc(dept) + '</td></tr>';
+        grouped[dept].forEach(function(t) {
+          const tScores = data.scores.filter(function(s) { return String(s.teacherId) === String(t.id); });
+          const evIds = Array.from(new Set(tScores.map(function(s) { return String(s.evaluatorId); })));
+          let sum = 0, passed = true;
+          evIds.forEach(function(eid) {
+            const evTotal = totalScore(tScores.filter(function(s) { return String(s.evaluatorId) === eid; }));
+            sum += evTotal;
+            if (evTotal < 70) passed = false;
+          });
+          const avg = evIds.length ? (sum / evIds.length).toFixed(2) : '–';
+          const comp = evIds.length > 0 && tScores.length === evIds.length * CRITERIA.length;
+          
+          const av = t.profileUrl ? '<img src="' + esc(t.profileUrl) + '">' : esc(initials(t));
+          html += '<tr><td><span class="avatar">' + av + '</span>' + esc(fullName(t)) + '<br><small style="color:#728497;padding-left:48px">' + esc(t.position || '-') + '</small></td><td>' + evIds.length + ' กรรมการ</td><td><strong style="color:' + (passed && comp ? 'var(--green)' : 'var(--navy)') + '">' + avg + '</strong> / 100</td><td>';
+          if (evIds.length > 0) {
+            html += '<button class="btn btn-primary btn-small" onclick="generatePA3Word(\'' + t.id + '\')" style="margin-right:6px">ดาวน์โหลด PA 3</button>';
+            html += '<button class="btn btn-blue btn-small" onclick="generatePA2Word(\'' + t.id + '\')">ดาวน์โหลด PA 2</button>';
+          } else {
+            html += '<span class="pill gray">รอการประเมิน</span>';
+          }
+          html += '</td></tr>';
+        });
+      });
+      
+      html += '</tbody></table></div></section>';
+      document.getElementById('summaryView').innerHTML = html;
+      setView('summaryView');
+    }
+
+    function exportWord(htmlStr, filename) {
+      const header = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><style>body { font-family: 'TH Sarabun PSK', sans-serif; font-size: 16pt; } table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid black; padding: 5px; text-align: center; } .left { text-align: left; }</style></head><body>";
+      const footer = "</body></html>";
+      const blob = new Blob(['\ufeff', header + htmlStr + footer], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename + '.doc';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+
+    function generatePA3Word(teacherId) {
+      const data = state.summary;
+      const t = data.users.find(function(u) { return String(u.id) === String(teacherId); });
+      const pa = (data.pas || []).find(function(p) { return String(p.teacherId) === String(t.id); });
+      const items = parseItems(pa);
+      const sc = data.scores.filter(function(s) { return String(s.teacherId) === String(t.id); });
+      const evIds = Array.from(new Set(sc.map(function(s) { return String(s.evaluatorId); })));
+      
+      let pass = true;
+      const evScores = evIds.map(function(eid) {
+        const cSc = sc.filter(function(s) { return String(s.evaluatorId) === eid; });
+        let p1 = 0, p2 = 0;
+        cSc.forEach(function(s) {
+          const crit = CRITERIA.find(function(c) { return c.id === s.criteriaId; });
+          if (crit) { if (crit.section === 1) p1 += Number(s.score); else p2 += Number(s.score); }
+        });
+        const total = p1 + p2;
+        if (total < 70) pass = false;
+        return { p1: p1, p2: p2, t: total };
+      });
+      
+      let html = '<div style="text-align:center;font-weight:bold;font-size:18pt">แบบสรุปผลการประเมินการพัฒนางานตามข้อตกลง (PA)<br>สำหรับข้าราชการครูและบุคลากรทางการศึกษา ตำแหน่ง ครู<br>โรงเรียนแม่จันวิทยาคม สำนักงานเขตพื้นที่การศึกษามัธยมศึกษาเชียงราย<br>ประจำปีงบประมาณ พ.ศ. ' + CONFIG.YEAR + '</div><br>';
+      html += '<b>ข้อมูลผู้รับการประเมิน</b><br>';
+      html += 'ชื่อ: ' + esc(t.title || '') + esc(t.name) + ' ตำแหน่ง: ' + esc(t.position) + '<br>';
+      html += 'สถานศึกษา: ' + esc(items.profile_school || 'โรงเรียนแม่จันวิทยาคม') + ' สังกัด: ' + esc(items.profile_affiliation || 'สพม.เชียงราย') + '<br>';
+      html += 'รับเงินเดือนในอันดับ คศ. ' + esc(items.profile_ks || '.......') + ' อัตราเงินเดือน ' + esc(items.profile_salary || '.......') + ' บาท<br>';
+      html += 'ภาระงาน: ' + esc(items.profile_workload || 'เป็นไปตามที่ ก.ค.ศ. กำหนด') + '<br><br>';
+      
+      html += '<b>ผลการประเมิน</b><br><table><tr><th rowspan="2">การประเมินข้อตกลง ในการพัฒนางาน</th><th rowspan="2">คะแนนเต็ม</th><th colspan="3">คะแนนจากกรรมการประเมิน</th><th rowspan="2">หมายเหตุ</th></tr><tr><th>คนที่ 1</th><th>คนที่ 2</th><th>คนที่ 3</th></tr>';
+      html += '<tr><td class="left">ส่วนที่ 1 ข้อตกลงในการพัฒนางานตามมาตรฐานตำแหน่ง</td><td>60</td><td>' + (evScores[0]?evScores[0].p1.toFixed(2):'') + '</td><td>' + (evScores[1]?evScores[1].p1.toFixed(2):'') + '</td><td>' + (evScores[2]?evScores[2].p1.toFixed(2):'') + '</td><td rowspan="3" class="left">เกณฑ์ผ่านต้องได้คะแนนจากกรรมการแต่ละคนไม่ต่ำกว่าร้อยละ 70%</td></tr>';
+      html += '<tr><td class="left">ส่วนที่ 2 ข้อตกลงในการพัฒนางานที่เสนอเป็นประเด็นท้าทายฯ</td><td>40</td><td>' + (evScores[0]?evScores[0].p2.toFixed(2):'') + '</td><td>' + (evScores[1]?evScores[1].p2.toFixed(2):'') + '</td><td>' + (evScores[2]?evScores[2].p2.toFixed(2):'') + '</td></tr>';
+      html += '<tr><td class="left"><b>รวม</b></td><td><b>100</b></td><td><b>' + (evScores[0]?evScores[0].t.toFixed(2):'') + '</b></td><td><b>' + (evScores[1]?evScores[1].t.toFixed(2):'') + '</b></td><td><b>' + (evScores[2]?evScores[2].t.toFixed(2):'') + '</b></td></tr></table><br>';
+      html += 'สรุปผลการประเมิน: <b>' + (pass ? 'ผ่านเกณฑ์' : 'ไม่ผ่านเกณฑ์') + '</b><br><br><br>';
+      
+      const ev1 = evIds[0] ? data.evaluators.find(function(e) { return String(e.id) === evIds[0]; }) : null;
+      const ev2 = evIds[1] ? data.evaluators.find(function(e) { return String(e.id) === evIds[1]; }) : null;
+      const ev3 = evIds[2] ? data.evaluators.find(function(e) { return String(e.id) === evIds[2]; }) : null;
+      
+      html += '<table style="border:none;width:100%;margin-top:40px"><tr style="border:none"><td style="border:none;width:50%"></td><td style="border:none;width:50%;text-align:center">(ลงชื่อ)........................................................ประธานกรรมการ<br>(' + (ev1?esc(fullName(ev1)):'................................................') + ')</td></tr></table><br>';
+      html += '<table style="border:none;width:100%;margin-top:30px"><tr style="border:none"><td style="border:none;width:50%;text-align:center">(ลงชื่อ)........................................................กรรมการ<br>(' + (ev2?esc(fullName(ev2)):'................................................') + ')</td><td style="border:none;width:50%;text-align:center">(ลงชื่อ)........................................................กรรมการ<br>(' + (ev3?esc(fullName(ev3)):'................................................') + ')</td></tr></table>';
+      
+      exportWord(html, 'PA3_' + t.name);
+    }
+
+    function generatePA2Word(teacherId) {
+      const data = state.summary;
+      const t = data.users.find(function(u) { return String(u.id) === String(teacherId); });
+      const sc = data.scores.filter(function(s) { return String(s.teacherId) === String(t.id); });
+      const evIds = Array.from(new Set(sc.map(function(s) { return String(s.evaluatorId); })));
+      
+      let html = '<div style="text-align:center;font-weight:bold;font-size:18pt">แบบประเมินผลการพัฒนางานตามข้อตกลง (PA 2)<br>ชื่อ: ' + esc(fullName(t)) + ' ตำแหน่ง: ' + esc(t.position) + '</div><br>';
+      html += '<table><tr><th rowspan="2">รายการประเมิน</th><th rowspan="2">คะแนนเต็ม</th><th colspan="' + evIds.length + '">คะแนนจากกรรมการ</th></tr><tr>';
+      evIds.forEach(function(eid, idx) { html += '<th>คนที่ ' + (idx+1) + '</th>'; });
+      html += '</tr>';
+      
+      let sumP1 = new Array(evIds.length).fill(0);
+      let sumP2 = new Array(evIds.length).fill(0);
+      
+      html += '<tr><td colspan="' + (evIds.length + 2) + '" class="left" style="background:#eee"><b>ส่วนที่ 1: มาตรฐานตำแหน่ง</b></td></tr>';
+      CRITERIA.filter(function(c) { return c.section === 1; }).forEach(function(c) {
+        html += '<tr><td class="left">' + esc(c.title) + '</td><td>' + c.max + '</td>';
+        evIds.forEach(function(eid, idx) {
+          const s = sc.find(function(x) { return String(x.evaluatorId) === eid && x.criteriaId === c.id; });
+          const val = s ? Number(s.score) : 0;
+          sumP1[idx] += val;
+          html += '<td>' + val.toFixed(2) + '</td>';
+        });
+        html += '</tr>';
+      });
+      html += '<tr style="font-weight:bold;background:#fafafa"><td class="left">รวมคะแนนส่วนที่ 1</td><td>60</td>';
+      sumP1.forEach(function(v) { html += '<td>' + v.toFixed(2) + '</td>'; });
+      html += '</tr>';
+      
+      html += '<tr><td colspan="' + (evIds.length + 2) + '" class="left" style="background:#eee"><b>ส่วนที่ 2: ประเด็นท้าทาย</b></td></tr>';
+      CRITERIA.filter(function(c) { return c.section === 2; }).forEach(function(c) {
+        html += '<tr><td class="left">' + esc(c.title) + '</td><td>' + c.max + '</td>';
+        evIds.forEach(function(eid, idx) {
+          const s = sc.find(function(x) { return String(x.evaluatorId) === eid && x.criteriaId === c.id; });
+          const val = s ? Number(s.score) : 0;
+          sumP2[idx] += val;
+          html += '<td>' + val.toFixed(2) + '</td>';
+        });
+        html += '</tr>';
+      });
+      html += '<tr style="font-weight:bold;background:#fafafa"><td class="left">รวมคะแนนส่วนที่ 2</td><td>40</td>';
+      sumP2.forEach(function(v) { html += '<td>' + v.toFixed(2) + '</td>'; });
+      html += '</tr>';
+      
+      html += '<tr style="font-weight:bold;background:#e5f3fa;font-size:18pt"><td class="left">รวมคะแนนทั้งสิ้น (100 คะแนน)</td><td>100</td>';
+      evIds.forEach(function(eid, idx) { html += '<td>' + (sumP1[idx] + sumP2[idx]).toFixed(2) + '</td>'; });
+      html += '</tr></table>';
+      
+      exportWord(html, 'PA2_' + t.name);
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', login);
+    document.getElementById('summaryForm').addEventListener('submit', loginSummary);
+    document.getElementById('registerTeacherForm').addEventListener('submit', registerTeacher);
+    document.getElementById('registerEvaluatorForm').addEventListener('submit', registerPublicEvaluator);
+    document.querySelectorAll('.modal').forEach(function(m) {
+      m.addEventListener('click', function(e) { if (e.target === m) m.classList.remove('open'); });
+    });
+  </script>
+</body>
+</html>
